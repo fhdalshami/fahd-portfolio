@@ -1,3 +1,4 @@
+import { t } from '../language.js';
 /* ==========================================================================
    render/projects.js — جدول projects
    ========================================================================== */
@@ -14,7 +15,7 @@ export function renderProjects(rows) {
 
     const meta = el('span', 'meta');
     if (project.link_url) {
-      const link = el('a', '', project.link_label || 'Open');
+      const link = el('a', '', project.link_label || t('open'));
       link.href = project.link_url;
       link.target = '_blank';
       link.rel = 'noopener';

@@ -1,3 +1,4 @@
+import { isArabic, t } from '../language.js';
 /* ==========================================================================
    features/contact-form.js — إرسال فورم التواصل عن طريق Formspree
    معرّف الفورم والإيميل بييجوا من الداتا بيز (عن طريق state).
@@ -25,30 +26,31 @@ export function initContactForm() {
 
     if (!form.checkValidity()) {
       form.reportValidity();
-      status.textContent = 'Please fill in all fields.';
+      status.textContent = t('invalid');
       return;
     }
 
     const data = new FormData(form);
     if (data.get('_gotcha')) return;          // الحقل المخفي اتملى = بوت: نتجاهل
-    if (!state.formId) { status.textContent = 'The form is not available right now.'; return; }
+    if (!state.formId) { status.textContent = t('unavailable'); return; }
 
-    status.textContent = 'Sending…';
+    status.textContent = t('sending');
     try {
       const response = await fetch(`https://formspree.io/f/${state.formId}`, {
         method: 'POST', headers: { Accept: 'application/json' }, body: data,
       });
       if (!response.ok) throw new Error(await readError(response));
       form.reset();
-      status.textContent = 'Thanks! Your message was sent.';
+      status.textContent = t('sent');
     } catch (error) {
       const reason = error.message && error.message !== 'Failed to fetch' ? error.message : 'network or browser blocked the request';
-      status.textContent = `Could not send (${reason}).`;
+      status.textContent = isArabic() ? t('failed') : `Could not send (${reason}).`;
       if (state.email) { // نعرض الإيميل كبديل
         const link = document.createElement('a');
         link.href = `mailto:${state.email}`;
         link.textContent = state.email;
-        status.append(' Email me at ', link);
+        link.dir = 'ltr';
+        status.append(t('emailInstead'), link);
       }
     }
   });
