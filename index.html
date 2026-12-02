@@ -7,7 +7,7 @@
 <!-- التكيف مع الموبايل. viewport-fit=cover: الصفحة تملا الشاشة حتى حوالين النوتش -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- العنوان الحقيقي بيتحط من الداتا بيز (site_settings.browser_title) -->
-<title>Fahd Al-Shami | iOS &amp; .NET Developer</title>
+<title>Portfolio</title>
 <meta name="theme-color" content="#000000">
 <!-- Open Graph: معاينة الرابط على واتساب وLinkedIn. لازم تفضل ثابتة في الـ HTML لأن الزحف بيقرا الـ HTML بس (مش بيشغّل الجافاسكريبت).
      الرابطين دول بالدومين بتاعك (fhddev.com). وعدّل النصوص هنا لو غيّرت اسمك أو وصفك -->
@@ -34,7 +34,6 @@
 <link rel="stylesheet" href="css/layout.css?v=4">
 <link rel="stylesheet" href="css/components.css?v=4">
 <link rel="stylesheet" href="css/accessibility.css?v=4">
-<link rel='stylesheet' href='css/portfolio.css'>
 </head>
 <!-- is-loading: المحتوى مخفي لحد ما البيانات توصل من الداتا بيز (data.js بيشيل الكلاس ده) -->
 <body class="is-loading">
@@ -45,7 +44,7 @@
 <!-- ===== شريط التنقل: زجاجي وثابت فوق (fixed-top) ومبيختفيش مع السكرول. روابطه بيعملها data.js من جدول sections ===== -->
 <nav class="navbar navbar-expand-md fixed-top glass-nav">
   <div class="container">
-    <a class="navbar-brand" href="#top" aria-label="Home"><span class="wordmark">Fahd Al-Shami<span aria-hidden="true">.</span></span></a>
+    <a class="navbar-brand" href="#top" aria-label="Home"><img class="brand-logo" src="assets/logo.png" alt=""></a>
     <!-- أزرار اليمين: تبديل الثيم + زرار القائمة (بيظهر على الموبايل بس) -->
     <div class="nav-actions d-flex align-items-center gap-2 order-md-last">
       <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light / dark mode" title="Theme">
@@ -65,17 +64,17 @@
   <!-- ===== البانر الرئيسي (كل نصوصه من site_settings) ===== -->
   <section class="container hero">
     <div class="banner glass">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8 copy">
-          <p class="specialty">iOS &amp; .NET Developer</p>
-          <h1 id="heroTitle">Fahd Al-Shami</h1>
-          <p class="lead" id="heroLead">I build mobile and web applications with Swift and .NET.</p>
+      <div class="row align-items-end g-4">
+        <div class="col-md-7 copy">
+          <img class="logo" src="assets/logo.png" alt="">
+          <h1 id="heroTitle"></h1>
+          <p class="lead" id="heroLead"></p>
           <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-ink rounded-pill" id="cta1" href="#experience" hidden></a>
             <a class="btn btn-ghost rounded-pill" id="cta2" href="#contact" hidden></a>
           </div>
         </div>
-        <div class="col-lg-4"><div class="peek"><img src="assets/memoji.jpg" alt=""></div></div>
+        <div class="col-md-5"><div class="peek"><img src="assets/memoji.jpg" alt=""></div></div>
       </div>
     </div>
   </section>
@@ -116,9 +115,9 @@
 
   <!-- ===== قسم التواصل: عنوانه ونصه من site_settings ===== -->
   <section id="contact" class="container section" hidden>
-    <div class="contact glass"><div class="contact-intro">
+    <div class="contact glass">
       <h2 id="contactTitle"></h2>
-      <p id="contactText"></p></div>
+      <p id="contactText"></p>
       <!-- فورم التواصل: يتبعت لـ Formspree (js/contact-form.js). الـ ID بتاعه من site_settings.form_id -->
       <form id="cf" class="cform text-start" novalidate>
         <div class="mb-3"><label class="form-label" for="cfName">Name</label><input id="cfName" class="form-control" name="name" required autocomplete="name"></div>
@@ -139,7 +138,7 @@
   </section>
 </main>
 
-<footer class="text-center" id="footer">Fahd Al-Shami</footer>
+<footer class="text-center" id="footer"></footer>
 
 <!-- ===== كارت التعريف (Popup). موضوع هنا برا أي عنصر زجاجي، لأن backdrop-filter بيكسر position:fixed للعناصر اللي جواه ===== -->
 <div class="idwrap" id="idwrap" role="dialog" aria-modal="true" aria-label="Contact card">
@@ -168,6 +167,6 @@
 
 <!-- ===== الجافاسكريبت: Bootstrap (عادي)، وبعدها main.js كـ ES module. هو اللي بيستورد باقي الملفات (js/lib و js/render و js/features) ===== -->
 <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-<script src="js/start.js?v=6"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>

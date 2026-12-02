@@ -3,6 +3,7 @@
    ========================================================================== */
 import { $, $$, el, setText, toggle, setImage } from '../lib/dom.js';
 import { state } from '../state.js';
+import { setHeroTitle } from '../features/typewriter.js';
 
 // بتضبط رابط أيقونة (LinkedIn / CV) وتخفيها لو مفيش رابط
 function setLink(selector, url) {
@@ -32,8 +33,8 @@ function renderMedia(s) {
 }
 
 function renderHero(s) {
-  if (s.hero_title) setText('#heroTitle', s.hero_title);
-  if (s.hero_lead) setText('#heroLead', s.hero_lead);
+  setHeroTitle(s.hero_title);
+  setText('#heroLead', s.hero_lead);
   [['#cta1', s.hero_cta1], ['#cta2', s.hero_cta2]].forEach(([selector, label]) => {
     const button = $(selector);
     button.textContent = label || '';
@@ -65,7 +66,7 @@ export function renderSettings(s) {
 
   setText('#contactTitle', s.contact_title);
   setText('#contactText', s.contact_text);
-  if (s.footer_text) setText('#footer', s.footer_text);
+  setText('#footer', s.footer_text);
   setLink('#linkLinkedIn', s.linkedin_url);
   setLink('#linkCV', s.cv_url);
   renderCard(s);
