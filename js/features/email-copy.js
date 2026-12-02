@@ -1,4 +1,3 @@
-import { t } from '../language.js';
 /* ==========================================================================
    features/email-copy.js — نسخ الإيميل على الكمبيوتر
    على الموبايل رابط mailto بيفتح تطبيق الإيميل. على الكمبيوتر غالباً مفيش برنامج
@@ -18,7 +17,7 @@ export function initEmailCopy() {
       const email = link.textContent.trim() || state.email;
       try {
         await navigator.clipboard.writeText(email);
-        showToast(`${t('copied')}: ${email}`);
+        showToast(`Email copied: ${email}`);
       } catch {
         showToast(email); // النسخ ممنوع: نعرض العنوان على الأقل
       }

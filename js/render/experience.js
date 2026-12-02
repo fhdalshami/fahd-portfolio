@@ -1,4 +1,3 @@
-import { isArabic, t } from '../language.js';
 /* ==========================================================================
    render/experience.js — جدول experiences: الخبرات مجمّعة حسب الشركة
    ========================================================================== */
@@ -23,17 +22,17 @@ function groupByCompany(rows) {
 function renderGroup(group) {
   const endIso = group.isCurrent ? null : group.end;
   const summary = [
-    `${formatMonth(group.start)} – ${endIso ? formatMonth(endIso) : t('present')}`,
+    `${formatMonth(group.start)} – ${endIso ? formatMonth(endIso) : 'Present'}`,
     formatDuration(group.start, endIso),
   ];
-  if (group.rows.length > 1) summary.push(isArabic() ? `عدد الأدوار في الشركة: ${group.rows.length}` : `${group.rows.length} roles in one company`);
+  if (group.rows.length > 1) summary.push(`${group.rows.length} roles in one company`);
 
   const header = el('div', 'company');
   header.append(el('h3', '', group.company), el('p', '', summary.join(' · ')));
 
   const stack = el('div', 'stack');
   group.rows.forEach((row) => {
-    const dates = `${formatMonth(row.start_date)} – ${row.end_date ? formatMonth(row.end_date) : t('present')}`;
+    const dates = `${formatMonth(row.start_date)} – ${row.end_date ? formatMonth(row.end_date) : 'Present'}`;
     stack.append(createItem(el('h3', '', row.title), row.description, el('span', 'meta', dates)));
   });
 

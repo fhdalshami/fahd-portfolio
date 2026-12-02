@@ -9,15 +9,11 @@ import { initNav } from './features/nav.js';
 import { initContactForm } from './features/contact-form.js';
 import { initEmailCopy } from './features/email-copy.js';
 import { initCard } from './features/card.js';
-import { initLanguage, localizeContent } from './language.js';
 
 const LOAD_TIMEOUT_MS = 6000; // لو لسه مفيش بيانات بعد المدة دي نظهر رسالة الخطأ
 
-let currentData;
-
 function showPage(data) {
-  currentData = data;
-  renderAll(localizeContent(data));
+  renderAll(data);
   document.body.classList.remove('is-loading');
   $('#loadError').hidden = true;
 }
@@ -27,23 +23,19 @@ initContactForm();
 initEmailCopy();
 initCard();
 
-if (location.protocol !== 'file:') {
-  initLanguage(() => { if (currentData) showPage(currentData); });
+const cached = readCache();
+if (cached) showPage(cached);
 
-  const cached = readCache();
-  if (cached) showPage(cached);
+fetchAll().then((fresh) => {
+  const data = mergeWithCache(fresh, cached);
+  if (!hasData(data)) return; // كله فشل: الصفحة بتفضل زي ما هي
+  showPage(data);
+  writeCache(data);
+});
 
-  fetchAll().then((fresh) => {
-    const data = mergeWithCache(fresh, cached);
-    if (!hasData(data)) return; // كله فشل: الصفحة بتفضل زي ما هي
-    showPage(data);
-    writeCache(data);
-  });
-
-  setTimeout(() => {
-    if (document.body.classList.contains('is-loading')) {
-      document.body.classList.remove('is-loading');
-      $('#loadError').hidden = false;
-    }
-  }, LOAD_TIMEOUT_MS);
-}
+setTimeout(() => {
+  if (document.body.classList.contains('is-loading')) {
+    document.body.classList.remove('is-loading');
+    $('#loadError').hidden = false;
+  }
+}, LOAD_TIMEOUT_MS);

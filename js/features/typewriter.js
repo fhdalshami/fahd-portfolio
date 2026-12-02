@@ -1,4 +1,3 @@
-import { isArabic } from '../language.js';
 /* ==========================================================================
    features/typewriter.js — تأثير الكتابة على العنوان الرئيسي (كأن حد بيكتبه)
    ========================================================================== */
@@ -20,7 +19,7 @@ export function setHeroTitle(text) {
   currentText = text;
   title.setAttribute('aria-label', text); // قارئات الشاشة تقرا النص كامل مرة واحدة
 
-  if (reducedMotion || isArabic()) { ++runId; title.classList.remove('tw-done'); title.textContent = text; return; }
+  if (reducedMotion) { title.textContent = text; return; }
 
   // نسخة خفية بتحجز المكان (عشان الصفحة ما تنطش) + النص اللي بيتكتب فوقها
   const ghost = el('span', 'tw-ghost', text);

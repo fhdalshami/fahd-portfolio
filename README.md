@@ -47,34 +47,3 @@ Bump the `?v=` number on the CSS/JS tags in `index.html` when you change those f
 
 ## Security
 Only the **publishable** Supabase key belongs here. Never commit a `secret` / `service_role` key or the database password.
-
-## Arabic
-
-Use the language button in the navigation. English is the default and the
-browser remembers the visitor's choice. Arabic uses a right-to-left layout.
-
-Store Arabic copy in optional Supabase text columns ending in `_ar` on the same
-row as the English copy. The site requests all columns and picks the appropriate
-values when rendering. Empty translations fall back to English, with built-in
-Arabic labels for the standard navigation and selected site headings.
-
-| Table | Example translation columns |
-| --- | --- |
-| site_settings | hero_title_ar, hero_lead_ar, about_p1_ar, about_p2_ar, contact_text_ar, footer_text_ar |
-| sections | title_ar |
-| experiences | company_ar, title_ar, description_ar |
-| projects | title_ar, subtitle_ar, description_ar, link_label_ar |
-| education | degree_ar, institution_ar |
-| certifications | title_ar |
-| skills | name_ar |
-
-Arabic uses Thmanyah Sans when installed on the visitor's device. Visitors
-without the font see the system fallback. The official download is available
-at https://font.thmanyah.com/ and the license describes the restrictions on
-hosting and distributing font files with a website.
-
-
-When you double-click the extracted index.html, the bilingual introduction
-and language switch work directly from disk. Serve the folder over HTTP
-to load the full portfolio from Supabase.
-
