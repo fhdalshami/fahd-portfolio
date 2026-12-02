@@ -1,19 +1,20 @@
 # Fahd Al-Shami – Portfolio
 
-Static site: **Bootstrap 5.3** (local copy) + glass UI + dark/light mode (dark by default).
+English portfolio with **Bootstrap 5.3** and light and dark themes.
 All content (text, sections, experience, projects, skills, images, contact card) is loaded from **Supabase**.
-`index.html` is an empty skeleton; if Supabase is unreachable and the visitor has no cached copy, an error message is shown.
+Open the extracted index.html to preview the introduction. Serve the folder over HTTP for the full portfolio. The introduction stays available if Supabase cannot be reached.
 
 ## Structure
 ```
-index.html                 page skeleton (no content text) + social preview (og:*) tags
+index.html                 page layout, fallback introduction and social preview
 css/
   theme.css                dark / light color variables
   base.css                 body, background orbs, typography, glass effect, loading state
   layout.css               navbar, hero, sections, skills marquee, cards, contact, footer
   components.css           buttons, contact-card popup, toast
   accessibility.css        reduced-motion rules
-js/                        ES modules (entry: main.js)
+  portfolio.css            redesigned layout and themes
+js/                        start.js handles the offline preview and loads main.js
   theme.js                 classic script in <head>: sets dark/light before first paint + toggle
   main.js                  entry point: init features, load data, render
   config.js                Supabase URL + publishable key
